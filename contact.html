@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact Us • Web Class</title>
+  
+  <!-- Bootstrap CSS -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.1/font/bootstrap-icons.min.css" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#3b82f6',
+            secondary: '#8b5cf6',
+            accent: '#06d6a0'
+          },
+          animation: {
+            'float': 'float 6s ease-in-out infinite',
+            'gradient': 'gradient 15s ease infinite',
+            'pulse-glow': 'pulse-glow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'slide-up': 'slide-up 0.6s ease-out',
+            'fade-in': 'fade-in 0.8s ease-out'
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-20px)' }
+            },
+            gradient: {
+              '0%, 100%': { 'background-position': '0% 50%' },
+              '50%': { 'background-position': '100% 50%' }
+            },
+            'pulse-glow': {
+              '0%, 100%': { opacity: '1', transform: 'scale(1)' },
+              '50%': { opacity: '.8', transform: 'scale(1.05)' }
+            },
+            'slide-up': {
+              '0%': { opacity: '0', transform: 'translateY(30px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' }
+            },
+            'fade-in': {
+              '0%': { opacity: '0' },
+              '100%': { opacity: '1' }
+            }
+          }
+        }
+      }
+    }
+  </script>
+  
+  <style>
+    .contact-bg {
+      background: linear-gradient(-45deg, #667eea, #764ba2, #f093fb, #f5576c);
+      background-size: 400% 400%;
+      animation: gradient 15s ease infinite;
+    }
+    
+    .glass-morphism {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    
+    .form-glass {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+    
+    .card-hover {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .card-hover:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    }
+    
+    .text-shadow {
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    }
+    
+    .btn-modern {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(45deg, #3b82f6, #8b5cf6);
+      border: none;
+      transition: all 0.3s ease;
+    }
+    
+    .btn-modern::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      transition: left 0.6s;
+    }
+    
+    .btn-modern:hover::before {
+      left: 100%;
+    }
+    
+    .form-control:focus, .form-select:focus {
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 0.25rem rgba(59, 130, 246, 0.25);
+    }
+    
+    .floating-label {
+      position: relative;
+    }
+    
+    .floating-label .form-control:focus + label,
+    .floating-label .form-control:not(:placeholder-shown) + label {
+      transform: translateY(-1.5rem) scale(0.85);
+      color: #3b82f6;
+    }
+    
+    .floating-label label {
+      position: absolute;
+      top: 0.75rem;
+      left: 0.75rem;
+      transition: all 0.3s ease;
+      pointer-events: none;
+      background: white;
+      padding: 0 0.25rem;
+    }
+    
+    .contact-info-card {
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(139, 92, 246, 0.1));
+      border: 1px solid rgba(59, 130, 246, 0.2);
+      transition: all 0.3s ease;
+    }
+    
+    .contact-info-card:hover {
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.15), rgba(139, 92, 246, 0.15));
+      border-color: rgba(59, 130, 246, 0.3);
+      transform: translateY(-5px);
+    }
+    
+    .success-animation {
+      animation: slide-up 0.6s ease-out;
+    }
+    
+    .form-container {
+      animation: fade-in 0.8s ease-out;
+    }
+  </style>
+</head>
+
+<body class="bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50">
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg fixed-top glass-morphism">
+    <div class="container-fluid max-w-7xl mx-auto">
+      <a class="navbar-brand d-flex align-items-center text-decoration-none" href="index.html">
+        <img src="assets/logo.svg" alt="Logo" width="40" height="40" class="me-3 animate-pulse-glow">
+        <span class="fw-bold fs-4 text-dark">GROUP 1 SITE</span>
+      </a>
+      
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <i class="bi bi-list fs-4"></i>
+      </button>
+      
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <div class="navbar-nav ms-auto align-items-lg-center">
+          <a class="nav-link text-dark fw-medium mx-2 hover:text-primary transition-colors" href="lessons.html">
+            <i class="bi bi-book me-1"></i>Lessons
+          </a>
+          <a class="nav-link text-dark fw-medium mx-2 hover:text-primary transition-colors" href="playground.html">
+            <i class="bi bi-code-slash me-1"></i>Playground
+          </a>
+          <a class="nav-link text-dark fw-medium mx-2 hover:text-primary transition-colors" href="quiz.html">
+            <i class="bi bi-question-circle me-1"></i>Quiz
+          </a>
+          <a class="btn btn-modern text-white px-4 py-2 ms-2 rounded-pill fw-semibold" href="contact.html">
+            <i class="bi bi-envelope me-1"></i>Contact
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="contact-bg min-vh-50 d-flex align-items-center position-relative overflow-hidden">
+    <div class="container-fluid">
+      <div class="row justify-content-center text-center text-white position-relative z-2">
+        <div class="col-lg-8">
+          <h1 class="display-3 fw-bold mb-4 text-shadow animate-float">
+            Get In <span class="bg-gradient-to-r from-yellow-300 to-orange-400 text-transparent bg-clip-text">Touch</span>
+          </h1>
+          <p class="lead fs-4 mb-4 text-shadow opacity-90">We'd love to hear from you. Send us a message and we'll respond as soon as possible.</p>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Floating Elements -->
+    <div class="position-absolute top-20 start-10 opacity-20 animate-float" style="animation-delay: 0s;">
+      <i class="bi bi-envelope fs-1 text-white"></i>
+    </div>
+    <div class="position-absolute top-40 end-10 opacity-20 animate-float" style="animation-delay: 2s;">
+      <i class="bi bi-chat-dots fs-1 text-white"></i>
+    </div>
+    <div class="position-absolute bottom-20 start-20 opacity-20 animate-float" style="animation-delay: 4s;">
+      <i class="bi bi-telephone fs-1 text-white"></i>
+    </div>
+  </section>
+
+  <main class="container-fluid max-w-7xl mx-auto px-4 py-5">
+    <!-- Contact Section -->
+    <div class="row g-5 justify-content-center">
+      <!-- Contact Information -->
+      <div class="col-lg-5">
+        <div class="pe-lg-4">
+          <h2 class="h1 fw-bold mb-4 text-dark">Let's Start a Conversation</h2>
+          <p class="lead text-muted mb-5">Have questions about our courses? Need help with a specific topic? Or just want to say hello? We're here to help!</p>
+          
+          <!-- Contact Cards -->
+          <div class="row g-4">
+            <div class="col-12">
+              <div class="contact-info-card p-4 rounded-4 border">
+                <div class="d-flex align-items-center">
+                  <div class="bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-circle p-3 me-4">
+                    <i class="bi bi-envelope fs-4"></i>
+                  </div>
+                  <div>
+                    <h5 class="fw-bold mb-1 text-dark">Email Us</h5>
+                    <p class="text-muted mb-0">info@webclass.edu</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="col-12">
+              <div class="contact-info-card p-4 rounded-4 border">
+                <div class="d-flex align-items-center">
+                  <div class="bg-gradient-to-r from-green-500 to-teal-600 text-white rounded-circle p-3 me-4">
+                    <i class="bi bi-telephone fs-4"></i>
+                  </div>
+                  <div>
+                    <h5 class="fw-bold mb-1 text-dark">Call Us</h5>
+                    <p class="text-muted mb-0">0974193414</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="col-12">
+              <div class="contact-info-card p-4 rounded-4 border">
+                <div class="d-flex align-items-center">
+                  <div class="bg-gradient-to-r from-purple-500 to-pink-600 text-white rounded-circle p-3 me-4">
+                    <i class="bi bi-geo-alt fs-4"></i>
+                  </div>
+                  <div>
+                    <h5 class="fw-bold mb-1 text-dark">Visit Us</h5>
+                    <p class="text-muted mb-0">Off Shantumbu Road<br>Kafue</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Social Links -->
+          <div class="mt-5">
+            <h5 class="fw-bold mb-3 text-dark">Follow Us</h5>
+            <div class="d-flex gap-3">
+              <a href="#" class="btn btn-outline-primary rounded-circle p-3 hover:bg-primary hover:text-white transition-all">
+                <i class="bi bi-twitter"></i>
+              </a>
+              <a href="#" class="btn btn-outline-primary rounded-circle p-3 hover:bg-primary hover:text-white transition-all">
+                <i class="bi bi-facebook"></i>
+              </a>
+              <a href="#" class="btn btn-outline-primary rounded-circle p-3 hover:bg-primary hover:text-white transition-all">
+                <i class="bi bi-linkedin"></i>
+              </a>
+              <a href="#" class="btn btn-outline-primary rounded-circle p-3 hover:bg-primary hover:text-white transition-all">
+                <i class="bi bi-github"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Contact Form -->
+      <div class="col-lg-7">
+        <div class="form-glass rounded-4 p-5 shadow-lg form-container">
+          <h3 class="fw-bold mb-4 text-dark">Send us a Message</h3>
+          
+          <form id="contactForm" novalidate>
+            <div class="row g-4">
+              <div class="col-md-6">
+                <div class="floating-label">
+                  <input type="text" class="form-control form-control-lg border-2" id="firstName" placeholder="First Name" required>
+                  <label for="firstName" class="text-muted">First Name *</label>
+                  <div class="invalid-feedback">Please provide your first name.</div>
+                </div>
+              </div>
+              
+              <div class="col-md-6">
+                <div class="floating-label">
+                  <input type="text" class="form-control form-control-lg border-2" id="lastName" placeholder="Last Name" required>
+                  <label for="lastName" class="text-muted">Last Name *</label>
+                  <div class="invalid-feedback">Please provide your last name.</div>
+                </div>
+              </div>
+              
+              <div class="col-12">
+                <div class="floating-label">
+                  <input type="email" class="form-control form-control-lg border-2" id="email" placeholder="Email" required>
+                  <label for="email" class="text-muted">Email Address *</label>
+                  <div class="invalid-feedback">Please provide a valid email address.</div>
+                </div>
+              </div>
+              
+              <div class="col-12">
+                <label for="subject" class="form-label fw-semibold text-dark">Subject *</label>
+                <select class="form-select form-select-lg border-2" id="subject" required>
+                  <option value="">Choose a topic...</option>
+                  <option value="general">General Inquiry</option>
+                  <option value="courses">Course Information</option>
+                  <option value="technical">Technical Support</option>
+                  <option value="partnership">Partnership</option>
+                  <option value="feedback">Feedback</option>
+                  <option value="other">Other</option>
+                </select>
+                <div class="invalid-feedback">Please select a subject.</div>
+              </div>
+              
+              <div class="col-12">
+                <label for="message" class="form-label fw-semibold text-dark">Message *</label>
+                <textarea class="form-control border-2" id="message" rows="6" placeholder="Tell us more about your inquiry..." required></textarea>
+                <div class="invalid-feedback">Please provide a message.</div>
+              </div>
+              
+              <div class="col-12">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="newsletter">
+                  <label class="form-check-label text-muted" for="newsletter">
+                    I'd like to receive updates about new courses and features
+                  </label>
+                </div>
+              </div>
+              
+              <div class="col-12">
+                <button type="submit" class="btn btn-modern text-white btn-lg px-5 py-3 rounded-pill fw-bold shadow-lg w-100">
+                  <i class="bi bi-send me-2"></i>Send Message
+                </button>
+              </div>
+            </div>
+          </form>
+          
+          <!-- Success Message (Hidden by default) -->
+          <div id="successMessage" class="alert alert-success rounded-4 mt-4 success-animation d-none">
+            <div class="d-flex align-items-center">
+              <i class="bi bi-check-circle-fill fs-4 me-3"></i>
+              <div>
+                <h5 class="alert-heading fw-bold mb-1">Message Sent Successfully!</h5>
+                <p class="mb-0">Thank you for reaching out. We'll get back to you within 24 hours.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- FAQ Section -->
+    <section class="py-5 my-5">
+      <div class="row justify-content-center">
+        <div class="col-lg-10">
+          <div class="text-center mb-5">
+            <h2 class="display-5 fw-bold text-dark mb-4">Frequently Asked Questions</h2>
+            <p class="lead text-muted">Quick answers to common questions about our platform</p>
+          </div>
+          
+          <div class="accordion accordion-flush" id="faqAccordion">
+            <div class="accordion-item border rounded-4 mb-3 shadow-sm">
+              <h3 class="accordion-header">
+                <button class="accordion-button fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                  How do I get started with the lessons?
+                </button>
+              </h3>
+              <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                <div class="accordion-body text-muted">
+                  Simply click on the "Start Lessons" button or visit our Lessons page. All content is organized progressively from beginner to advanced topics.
+                </div>
+              </div>
+            </div>
+            
+            <div class="accordion-item border rounded-4 mb-3 shadow-sm">
+              <h3 class="accordion-header">
+                <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                  Is the playground free to use?
+                </button>
+              </h3>
+              <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body text-muted">
+                  Yes! Our interactive playground is completely free and doesn't require any registration. You can start coding immediately.
+                </div>
+              </div>
+            </div>
+            
+            <div class="accordion-item border rounded-4 mb-3 shadow-sm">
+              <h3 class="accordion-header">
+                <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                  Do you offer certificates upon completion?
+                </button>
+              </h3>
+              <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body text-muted">
+                  Currently, we focus on practical learning. Certificates are planned for future releases as we expand our assessment capabilities.
+                </div>
+              </div>
+            </div>
+            
+            <div class="accordion-item border rounded-4 mb-3 shadow-sm">
+              <h3 class="accordion-header">
+                <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                  Can I use this platform for teaching?
+                </button>
+              </h3>
+              <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body text-muted">
+                  Absolutely! Our platform is designed for both students and educators. The playground is perfect for classroom demonstrations and exercises.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-light py-4 mt-5">
+    <div class="container text-center">
+      <div class="row">
+        <div class="col">
+          <p class="mb-0">© <span id="year"></span> Web Class. All rights reserved.</p>
+          <p class="small text-muted mt-2">Empowering the next generation of web developers</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JavaScript -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+  <script defer src="script.js"></script>
+  
+  <script>
+    // Set current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+    
+    // Form validation and submission
+    const contactForm = document.getElementById('contactForm');
+    const successMessage = document.getElementById('successMessage');
+    
+    contactForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      // Bootstrap validation
+      if (!contactForm.checkValidity()) {
+        e.stopPropagation();
+        contactForm.classList.add('was-validated');
+        return;
+      }
+      
+      // Simulate form submission
+      const submitBtn = contactForm.querySelector('button[type="submit"]');
+      const originalText = submitBtn.innerHTML;
+      
+      // Show loading state
+      submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Sending...';
+      submitBtn.disabled = true;
+      
+      // Simulate API call
+      setTimeout(() => {
+        // Hide form and show success message
+        contactForm.style.display = 'none';
+        successMessage.classList.remove('d-none');
+        
+        // Reset form after showing success
+        setTimeout(() => {
+          contactForm.reset();
+          contactForm.classList.remove('was-validated');
+          contactForm.style.display = 'block';
+          successMessage.classList.add('d-none');
+          submitBtn.innerHTML = originalText;
+          submitBtn.disabled = false;
+        }, 5000);
+      }, 2000);
+    });
+    
+    // Real-time email validation
+    const emailInput = document.getElementById('email');
+    emailInput.addEventListener('input', function() {
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (this.value && !emailRegex.test(this.value)) {
+        this.setCustomValidity('Please enter a valid email address');
+      } else {
+        this.setCustomValidity('');
+      }
+    });
+    
+    // Add scroll effect to navbar
+    window.addEventListener('scroll', () => {
+      const navbar = document.querySelector('.navbar');
+      if (window.scrollY > 100) {
+        navbar.style.backgroundColor = 'rgba(255, 255, 255, 0.95)';
+      } else {
+        navbar.style.backgroundColor = 'rgba(255, 255, 255, 0.1)';
+      }
+    });
+    
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+    
+    // Add animation on scroll
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+    
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, observerOptions);
+    
+    // Observe contact info cards
+    document.querySelectorAll('.contact-info-card').forEach(card => {
+      card.style.opacity = '0';
+      card.style.transform = 'translateY(30px)';
+      card.style.transition = 'all 0.6s ease';
+      observer.observe(card);
+    });
+  </script>
+</body>
+</html>
